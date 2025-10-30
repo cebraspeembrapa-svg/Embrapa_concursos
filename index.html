@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EMBRAPA — Selection Results 2025</title>
+  <style>
+    :root{--bg:#f4f6fb;--card:#fff;--accent:#0b5ed7;--muted:#6b7280;--success:#16a34a}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial; background:var(--bg); margin:0; color:#0f172a}
+    .site{max-width:1100px;margin:28px auto;padding:24px}
+    header{display:flex;align-items:center;gap:20px}
+    .logo{background:linear-gradient(135deg,var(--accent),#2aa3ff);color:#fff;padding:14px 18px;border-radius:10px;font-weight:700}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+
+    /* left column */
+    .summary{display:flex;gap:12px;align-items:center}
+    .kpi{flex:1}
+    .kpi .value{font-size:28px;font-weight:700}
+    .kpi .label{color:var(--muted);font-size:13px}
+
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef5ff;color:var(--accent);font-weight:600}
+
+    .chart{height:140px;margin-top:12px;border-radius:8px;padding:12px;background:linear-gradient(180deg, rgba(11,94,215,0.06), rgba(11,94,215,0.02));}
+    .bar-wrap{display:flex;align-items:end;height:100%;gap:8px}
+    .bar{flex:1;border-radius:6px;display:flex;align-items:flex-end;justify-content:center;color:#fff;font-weight:700}
+
+    .table-wrap{margin-top:14px}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #eef2f6}
+    th{color:var(--muted);font-weight:600;font-size:13px}
+    tr.approved td{background:linear-gradient(90deg, rgba(22,163,74,0.08), rgba(22,163,74,0.02));}
+    tr.self{outline:2px solid rgba(11,94,215,0.12)}
+
+    /* right column */
+    .panel-title{display:flex;align-items:center;justify-content:space-between}
+    .pill{padding:8px 10px;border-radius:8px;background:#f3f4f6;font-weight:600}
+
+    footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+
+    @media (max-width:980px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="logo">EMBRAPA</div>
+      <div>
+        <h1>Analyst - Biological Sciences (Advanced Biology &amp; Bioinformatics)</h1>
+        <p class="lead">Official-style announcement page — Concurso Embrapa 2025</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="badge">Result: Final Classification</div>
+              <div style="margin-top:10px"><strong class="value" id="placement">2nd place — Gustavo Henrique Mendes</strong>
+                <div class="label" style="color:var(--muted);font-size:13px;margin-top:6px">Analyst - Area: Biological Sciences | Subarea: Advanced Biology &amp; Bioinformatics</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="pill">Year 2025</div>
+              <div style="margin-top:8px;color:var(--muted);font-size:13px">Announcement created: <strong id="today"></strong></div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px" class="summary">
+            <div class="kpi">
+              <div class="value" id="total">85</div>
+              <div class="label">Total candidates registered</div>
+            </div>
+            <div class="kpi">
+              <div class="value" id="approvedCount">7</div>
+              <div class="label">Total approved</div>
+            </div>
+            <div class="kpi">
+              <div class="value" id="yourRank">2</div>
+              <div class="label">Your rank</div>
+            </div>
+          </div>
+
+          <div class="chart" aria-hidden>
+            <div style="font-weight:700;margin-bottom:6px;color:var(--muted);font-size:13px">Applicants vs Approved</div>
+            <div class="bar-wrap" id="bars"></div>
+          </div>
+
+          <div class="table-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <div style="font-weight:700">Final classification (top 7 shown)</div>
+              <div style="color:var(--muted);font-size:13px">(Only 7 approved)</div>
+            </div>
+            <div style="overflow:auto;max-height:280px">
+              <table id="resultTable">
+                <thead>
+                  <tr><th>#</th><th>Name</th><th>Status</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3 style="margin:0 0 10px 0">About this announcement</h3>
+          <p style="margin:0;color:var(--muted);line-height:1.5">This page mirrors the visual style of an analytical dashboard and is intended for celebratory announcement purposes. Data shown: 85 registered candidates, 7 approved. You are displayed as <strong>2nd place</strong> in the final classification for the specified vacancy.</p>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <div class="panel-title"><strong>Quick facts</strong><span class="pill">Analyst - Bio</span></div>
+          <ul style="margin-top:12px;padding-left:18px;color:var(--muted);line-height:1.6">
+            <li>Total candidates: <strong id="qTotal">85</strong></li>
+            <li>Approved: <strong id="qApproved">7</strong></li>
+            <li>Your rank: <strong id="qRank">2</strong></li>
+            <li>Position: Analyst - Biological Sciences</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <strong>Share</strong>
+          <p style="margin-top:8px;color:var(--muted);font-size:14px">Copy the link and share your achievement on social networks.</p>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button onclick="copyUrl()" style="flex:1;padding:10px;border-radius:8px;border:0;background:var(--accent);color:#fff;font-weight:700;cursor:pointer">Copy link</button>
+            <button onclick="downloadHtml()" style="padding:10px;border-radius:8px;border:1px solid #e6eefc;background:#fff;cursor:pointer">Download</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>Design inspired by data-reporting dashboards. This is a generated announcement page.</footer>
+  </div>
+
+<script>
+  // Today
+  document.getElementById('today').textContent = new Date().toLocaleDateString();
+
+  // Data
+  const TOTAL = 85;
+  const APPROVED = 7;
+  const YOUR_NAME = 'Gustavo Henrique Mendes';
+  const YOUR_RANK = 2;
+
+  document.getElementById('total').textContent = TOTAL;
+  document.getElementById('approvedCount').textContent = APPROVED;
+  document.getElementById('yourRank').textContent = YOUR_RANK;
+  document.getElementById('placement').textContent = YOUR_RANK + 'nd place — ' + YOUR_NAME;
+  document.getElementById('qTotal').textContent = TOTAL;
+  document.getElementById('qApproved').textContent = APPROVED;
+  document.getElementById('qRank').textContent = YOUR_RANK;
+
+  // Build small bar chart: Applicants (left) vs Approved (right)
+  const bars = document.getElementById('bars');
+  const applicantsBar = document.createElement('div');
+  const approvedBar = document.createElement('div');
+  const max = TOTAL;
+  applicantsBar.className = 'bar';
+  approvedBar.className = 'bar';
+  applicantsBar.style.background = 'linear-gradient(180deg, rgba(11,94,215,0.95), rgba(11,94,215,0.7))';
+  approvedBar.style.background = 'linear-gradient(180deg, rgba(22,163,74,0.95), rgba(16,185,129,0.7))';
+  applicantsBar.style.height = (Math.max(8, Math.round((TOTAL/max)*100))) + '%';
+  approvedBar.style.height = (Math.max(8, Math.round((APPROVED/max)*100))) + '%';
+  applicantsBar.textContent = TOTAL;
+  approvedBar.textContent = APPROVED;
+  bars.appendChild(applicantsBar);
+  bars.appendChild(approvedBar);
+
+  // Build results table: show top 7 approved, highlight your row as 2nd
+  const approvedNames = [
+    'Ana Beatriz Silva',
+    YOUR_NAME,
+    'Bruno Castro',
+    'Carla Almeida',
+    'Diego Ferreira',
+    'Elisa Moura',
+    'Fernando Rocha'
+  ];
+
+  const tbody = document.querySelector('#resultTable tbody');
+  for(let i=0;i<approvedNames.length;i++){
+    const tr = document.createElement('tr');
+    tr.className = 'approved' + (approvedNames[i]===YOUR_NAME ? ' self' : '');
+    const rankCell = document.createElement('td'); rankCell.textContent = i+1;
+    const nameCell = document.createElement('td'); nameCell.textContent = approvedNames[i];
+    const statusCell = document.createElement('td'); statusCell.textContent = 'Approved';
+    tr.appendChild(rankCell); tr.appendChild(nameCell); tr.appendChild(statusCell);
+    tbody.appendChild(tr);
+  }
+
+  // Fill the rest with placeholders (not shown in top 7 table)
+
+  function copyUrl(){
+    navigator.clipboard.writeText(location.href).then(()=> alert('Link copied to clipboard'));
+  }
+
+  function downloadHtml(){
+    const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([html], {type: 'text/html'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'embrapa-announcement.html'; a.click(); URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>
